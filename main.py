@@ -14,6 +14,10 @@ TEXT = (
 
 
 def main() -> None:
+    # The sealed scorer only accepts 1-180 characters; fail loudly here
+    # rather than shipping an invalid entry.
+    if not 1 <= len(TEXT) <= 180:
+        raise ValueError(f"entry is {len(TEXT)} chars, must be 1-180")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(TEXT)
